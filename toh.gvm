@@ -1,0 +1,48 @@
+# Towers of Hanoi minimum moves calculator (2^N - 1)
+
+# Memory Layout:
+#   0: N        (input number of disks)
+#   1: Result   (output minimum number of moves)
+#	2: i		(loop counter)
+
+# check the memory has space for N and Result
+CHECKMEM 1
+CLEAR
+
+# Initialize result = 1 and i = 1
+ADDCONST 1
+INSERT 1
+INSERT 2
+
+# Loop: run while (i <= N)
+AT 0
+ADDCONST 1      # This makes the condition check mem[0] + 1 = N + 1
+SUBMEM 2        # mem[0] - mem[2] = N + 1 - i
+
+# If i <= N, continue loop. Otherwise, break.
+JUMPNZERO 2
+JUMPZERO 9
+
+# Calculations of exponential part which is 2^N
+CLEAR
+AT 1            # mem[1]
+MULCONST 2      # mem[1] *= 2 
+SET 1           # mem[1] saved
+
+# Increase i (i++)
+AT 2            # mem[2]
+ADDCONST 1      # mem[2] + 1 = i++
+SET 2           # mem[2] saved
+
+JUMPREL -12
+
+# Substract 1 to the current result
+AT 1            # mem[1]
+SUBCONST 1      # mem[1] - 1 = (2^N)-1
+SET 1           # mem[1] saved
+
+# clean up counter i
+ERASE 2
+
+#end program
+HALT
